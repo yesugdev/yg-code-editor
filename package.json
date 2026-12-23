@@ -1,0 +1,76 @@
+{
+  "name": "yesug-code",
+  "productName": "Yesug Code",
+  "version": "1.0.2",
+  "description": "C++ editor for competitive programming",
+  "author": "Yesug",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "monaco-editor": "0.58.0"
+  },
+  "scripts": {
+    "compiler": "node scripts/prepare-compiler.mjs",
+    "build": "node scripts/build-judge.mjs && node scripts/build-ui.mjs",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node --test \"test/*.test.js\" && node test/e2e.mjs",
+    "dist": "npm run build && electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "dev.yesug.code",
+    "productName": "Yesug Code",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/main.js",
+      "src/preload.js",
+      "src/runner.js",
+      "src/workspace.js",
+      "dist/**",
+      "build/icon.ico"
+    ],
+    "extraResources": [
+      {
+        "from": "compiler",
+        "to": "compiler",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "native/judge.exe",
+        "to": "judge.exe"
+      },
+      {
+        "from": "THIRD_PARTY.txt",
+        "to": "THIRD_PARTY.txt"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "YesugCode-Setup-${version}.${ext}",
+      "createDesktopShortcut": true,
+      "shortcutName": "Yesug Code",
+      "installerLanguages": [
+        "en_US",
+        "mn_MN"
+      ],
+      "differentialPackage": false
+    }
+  }
+}

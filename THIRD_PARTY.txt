@@ -1,0 +1,13 @@
+Yesug Code includes these third-party programs.
+
+GCC 16.2.0, GNU Binutils and MinGW-w64 14.0.0 (folder resources\compiler)
+  Build by Brecht Sanders, https://winlibs.com, release 16.2.0posix-23.1.3-14.0.0-ucrt-r3.
+  Unneeded programs and libraries were removed. The manifest embedded in the .exe files was replaced
+  so that they accept non-ASCII paths; the programs are otherwise unmodified.
+  GCC and Binutils: GNU GPL version 3, https://www.gnu.org/licenses/gpl-3.0.html
+  The GCC runtime libraries carry the GCC Runtime Library Exception, so programs you compile may use any licence.
+  Source code: https://ftp.gnu.org/gnu/gcc/ , https://ftp.gnu.org/gnu/binutils/ ,
+               https://github.com/mingw-w64/mingw-w64 , https://github.com/brechtsanders/winlibs_mingw
+
+Electron: MIT licence, https://github.com/electron/electron (see LICENSE.electron.txt and LICENSES.chromium.html)
+Monaco Editor: MIT licence, Copyright (c) Microsoft Corporation, https://github.com/microsoft/monaco-editor

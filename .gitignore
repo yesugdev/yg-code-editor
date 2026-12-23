@@ -1,0 +1,5 @@
+node_modules/
+compiler/
+dist/
+release/
+native/judge.exe

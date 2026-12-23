@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="mn" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'">
+<title>Yesug Code</title>
+<link rel="stylesheet" href="renderer.css">
+</head>
+<body>
+<header id="bar">
+  <button id="toggle-files" class="icon" title="Файлын самбар (Ctrl+B)" aria-label="Файлын самбар">
+    <svg viewBox="0 0 16 16"><path d="M2 3h12v10H2zM6 3v10"/></svg></button>
+  <div id="tabs" role="tablist"></div>
+  <div class="tools">
+    <select id="std" title="C++ хувилбар" aria-label="C++ хувилбар">
+      <option value="c++11">C++11</option><option value="c++14">C++14</option><option value="c++17">C++17</option>
+      <option value="c++20">C++20</option><option value="c++23">C++23</option><option value="c++26">C++26</option>
+    </select>
+    <label class="check" title="Массивын хил хэтрэлт, тооны халилт зэргийг барина. Удаан ажиллана."><input type="checkbox" id="checked">Алдаа хайх</label>
+    <button id="console" title="Консол цонхонд өөрөө оролт өгч ажиллуулах (F11)">Консол</button>
+    <button id="run" class="primary" title="Бүх тестийг ажиллуулах (F5)">Ажиллуулах</button>
+    <button id="settings-open" class="icon" title="Тохиргоо (Ctrl+,)" aria-label="Тохиргоо">
+      <svg viewBox="0 0 16 16"><path d="M2 4.5h6M12 4.5h2M2 11.5h2M8 11.5h6"/><circle cx="10" cy="4.5" r="2"/><circle cx="6" cy="11.5" r="2"/></svg></button>
+  </div>
+</header>
+<main>
+  <nav id="files" aria-label="Файлууд">
+    <div class="files-head">
+      <button id="folder" title="Өөр хавтас нээх"></button>
+      <button id="new-file" class="icon" title="Шинэ файл (Ctrl+N)" aria-label="Шинэ файл"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+      <button id="new-folder" class="icon" title="Шинэ хавтас" aria-label="Шинэ хавтас"><svg viewBox="0 0 16 16"><path d="M2 12.5v-9h4l1.500 1.500H14v7.500zM8 7v4M6 9h4"/></svg></button>
+    </div>
+    <div id="tree"></div>
+  </nav>
+  <section id="center">
+    <div id="editor"></div>
+    <div id="empty" hidden>
+      <p>Бодлогоо бодож эхлэхийн тулд файл үүсгэнэ үү.</p>
+      <div><button id="empty-new" class="primary">Шинэ файл</button><button id="empty-open">Файл нээх</button></div>
+    </div>
+    <div id="problems" hidden>
+      <div class="problems-head"><span id="problems-title"></span><button id="problems-close" class="icon" title="Хаах (Esc)" aria-label="Хаах"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+      <div id="problems-list"></div>
+    </div>
+  </section>
+  <div id="split" role="separator" aria-orientation="vertical"></div>
+  <aside id="side" aria-label="Тестүүд">
+    <div id="cells" role="tablist" aria-label="Тестүүд"></div>
+    <div id="summary" role="status"></div>
+    <div id="detail">
+      <label class="pane"><span class="pane-head"><b>Оролт</b></span><textarea id="input" spellcheck="false"></textarea></label>
+      <label class="pane"><span class="pane-head"><b>Хүлээгдэж буй гаралт</b></span><textarea id="expected" spellcheck="false" placeholder="Хоосон орхивол зөвхөн ажиллуулна"></textarea></label>
+      <div class="pane"><span class="pane-head"><b>Програмын гаралт</b><button id="accept" hidden title="Энэ гаралтыг хүлээгдэж буй гаралт болгох">Зөв гэж авах</button></span><div id="output" tabindex="0"></div></div>
+    </div>
+    <div id="limits">
+      <label>Хугацаа <input id="time" type="number" min="100" max="60000" step="100"> мс</label>
+      <label>Санах ой <input id="memory" type="number" min="16" max="4096" step="16"> МБ</label>
+    </div>
+  </aside>
+</main>
+<div id="toast" role="alert" hidden></div>
+<div id="menu" role="menu" hidden></div>
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Тохиргоо</h2>
+    <div class="row"><label>Өнгө <select id="s-theme"><option value="dark">Бараан</option><option value="light">Цайвар</option></select></label>
+      <label>Үсгийн хэмжээ <input id="s-font" type="number" min="10" max="32"></label>
+      <label>Бутархайн зөрүү <input id="s-eps" type="text" placeholder="0 эсвэл 1e-6"></label></div>
+    <label>Compiler-ийн нэмэлт тохируулга <input id="s-flags" type="text" spellcheck="false"></label>
+    <label>Шинэ файлын загвар <textarea id="s-template" rows="14" spellcheck="false"></textarea></label>
+    <p id="s-gcc"></p>
+    <div class="row end"><button value="cancel" formnovalidate>Болих</button><button id="s-save" value="save" class="primary">Хадгалах</button></div>
+  </form>
+</dialog>
+<script src="renderer.js"></script>
+</body>
+</html>
